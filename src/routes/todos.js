@@ -3,9 +3,7 @@ import requireKey from "../middleware/requireKey.js";
 
 const router = Router();
 
-let todos = [
-  { id: 1, title: "Learn Express", done: false },
-];
+let todos = [{ id: 1, title: "Learn Express", done: false }];
 let nextId = 2;
 
 router.get("/", (req, res) => {
@@ -31,4 +29,23 @@ router.get("/:id", (req, res) => {
   }
 
   res.json(todo);
+});
+
+router.post("/", (req, res) => {
+  const title = req.body?.title;
+
+  if (typeof title !== "string") {
+    return res.status(400).json({ error: "title is required" });
+  }
+
+  if (title.length < 3) {
+    return res
+      .status(400)
+      .json({ error: "title must be at least 3 characters" });
+  }
+
+  const todo = { id: nextId++, title, done: false };
+  todos.push(todo);
+
+  res.status(201).json(todo);
 });
