@@ -26,6 +26,25 @@ app.get("/todos/:id", (req, res) => {
   res.json(todo);
 });
 
+app.post("/todos", (req, res) => {
+  const title = req.body?.title;
+
+  if (typeof title !== "string") {
+    return res.status(400).json({ error: "title is required" });
+  }
+
+  if (title.length < 3) {
+    return res
+      .status(400)
+      .json({ error: "title must be at least 3 characters" });
+  }
+
+  const todo = { id: nextId++, title, done: false };
+  todos.push(todo);
+
+  res.status(201).json(todo);
+});
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
