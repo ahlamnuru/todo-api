@@ -80,3 +80,17 @@ router.patch("/:id", (req, res) => {
 
   res.json(todo);
 });
+
+router.delete("/:id", requireKey, (req, res) => {
+  const id = Number(req.params.id);
+
+  if (!todos.some((t) => t.id === id)) {
+    return res.status(404).json({ error: "Todo not found" });
+  }
+
+  todos = todos.filter((t) => t.id !== id);
+
+  res.sendStatus(204);
+});
+
+export default router;
