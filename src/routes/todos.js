@@ -21,3 +21,14 @@ router.get("/", (req, res) => {
 
   res.json(todos);
 });
+
+router.get("/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const todo = todos.find((t) => t.id === id);
+
+  if (!todo) {
+    return res.status(404).json({ error: "Todo not found" });
+  }
+
+  res.json(todo);
+});
