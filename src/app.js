@@ -15,6 +15,17 @@ app.get("/todos", (req, res) => {
   res.json(todos);
 });
 
+app.get("/todos/:id", (req, res) => {
+  const id = Number(req.params.id); // params are strings, so convert
+  const todo = todos.find((t) => t.id === id);
+
+  if (!todo) {
+    return res.status(404).json({ error: "Todo not found" });
+  }
+
+  res.json(todo);
+});
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
