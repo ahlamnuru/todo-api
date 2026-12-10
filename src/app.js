@@ -76,6 +76,18 @@ app.patch("/todos/:id", (req, res) => {
   res.json(todo);
 });
 
+app.delete("/todos/:id", (req, res) => {
+  const id = Number(req.params.id);
+
+  if (!todos.some((t) => t.id === id)) {
+    return res.status(404).json({ error: "Todo not found" });
+  }
+
+  todos = todos.filter((t) => t.id !== id);
+
+  res.sendStatus(204);
+});
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
