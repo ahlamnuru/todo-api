@@ -1,8 +1,12 @@
 import express from "express";
+import logger from "./middleware/logger.js";
+import requireKey from "./middleware/requireKey.js";
 
 const app = express();
 
 app.use(express.json());
+app.use(logger);
+app.use(requireKey);
 
 let todos = [{ id: 1, title: "Learn Express", done: false }];
 let nextId = 2;
