@@ -90,7 +90,7 @@ app.patch("/todos/:id", (req, res) => {
   res.json(todo);
 });
 
-app.delete("/todos/:id", (req, res) => {
+app.delete("/todos/:id", requireKey, (req, res) => {
   const id = Number(req.params.id);
 
   if (!todos.some((t) => t.id === id)) {
